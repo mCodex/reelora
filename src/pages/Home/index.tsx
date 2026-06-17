@@ -1,38 +1,46 @@
 import { useNavigation } from '@react-navigation/native';
 import { useState } from 'react';
-import { FlatList, TouchableOpacity, useTVEventHandler } from 'react-native';
-import Video from '../../components/molecule/Video';
+import { TouchableOpacity } from 'react-native';
+import Animated from 'react-native-reanimated';
 import videoDb from '../../db/video';
+import { HeaderContainer, HeaderTitle, Video, VideoContainer } from './styles';
 
 const Home = () => {
   const navigation = useNavigation();
 
   const [videos] = useState(videoDb);
 
-  const [_lastEventType, setLastEventType] = useState('');
-
-  const myTVEventHandler = (evt) => {
-    setLastEventType(evt.eventType);
+  const handleVideoPress = ({ title, uri }) => {
+    navigation.navigate('FullScreenVideo', {
+      videoTitle: title,
+      videoUri: uri,
+    });
   };
 
-  const handleVideoPress = (videoUri: string) => {
-    // Navigate to the video player screen and pass the video URI
-    navigation.navigate('FullScreenVideo', { videoUri });
-  };
-
-  useTVEventHandler(myTVEventHandler);
-
-  return (
-    <FlatList
-      data={videos}
-      horizontal
-      renderItem={({ item }) => (
-        <TouchableOpacity onPress={() => handleVideoPress(item.uri)}>
+  const renderFlatListItem = ({ item }) => {
+    return (
+      <VideoContainer>
+        <TouchableOpacity onPress={() => handleVideoPress(item)}>
           <Video source={{ uri: item.uri }} />
         </TouchableOpacity>
-      )}
-      keyExtractor={(item) => item.id.toString()}
-    />
+      </VideoContainer>
+    );
+  };
+
+  return (
+    <>
+      <HeaderContainer>
+        <HeaderTitle>Reelora</HeaderTitle>
+      </HeaderContainer>
+
+      <Animated.FlatList
+        data={videos}
+        horizontal
+        renderItem={renderFlatListItem}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}
+        keyExtractor={(item) => item.id.toString()}
+      />
+    </>
   );
 };
 
