@@ -1,4 +1,4 @@
-package com.tvproject
+package com.tvtest
 
 import android.app.Application
 import com.facebook.react.PackageList

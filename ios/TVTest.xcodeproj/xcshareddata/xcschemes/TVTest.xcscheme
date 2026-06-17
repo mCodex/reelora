@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "tvProject.app"
-               BlueprintName = "tvProject"
-               ReferencedContainer = "container:tvProject.xcodeproj">
+               BuildableName = "TVTest.app"
+               BlueprintName = "TVTest"
+               ReferencedContainer = "container:TVTest.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "tvProjectTests.xctest"
-               BlueprintName = "tvProjectTests"
-               ReferencedContainer = "container:tvProject.xcodeproj">
+               BuildableName = "TVTestTests.xctest"
+               BlueprintName = "TVTestTests"
+               ReferencedContainer = "container:TVTest.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "tvProject.app"
-            BlueprintName = "tvProject"
-            ReferencedContainer = "container:tvProject.xcodeproj">
+            BuildableName = "TVTest.app"
+            BlueprintName = "TVTest"
+            ReferencedContainer = "container:TVTest.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "tvProject.app"
-            BlueprintName = "tvProject"
-            ReferencedContainer = "container:tvProject.xcodeproj">
+            BuildableName = "TVTest.app"
+            BlueprintName = "TVTest"
+            ReferencedContainer = "container:TVTest.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
