@@ -6,6 +6,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import BottomBar from '../BottomBar';
 import TopBar from '../TopBar';
+import useFocusManagement from '../../hooks/useFocusManagement';
 
 interface ControlsOverlayProps {
   show: boolean;
@@ -50,13 +51,19 @@ export default function ControlsOverlay({
     opacity: withTiming(show ? 1 : 0, { duration: 200 }),
   }));
 
+  const { isFirstFocus } = useFocusManagement(show);
+
   return (
     <Animated.View
       style={[StyleSheet.absoluteFill, rContainerStyle]}
       pointerEvents={show ? 'auto' : 'none'}
     >
-      <TVFocusGuideView style={StyleSheet.absoluteFill} autoFocus>
-        <TopBar title={videoTitle} onBackPress={onBackPress} />
+      <TVFocusGuideView style={StyleSheet.absoluteFill}>
+        <TopBar
+          title={videoTitle}
+          onBackPress={onBackPress}
+          focusDownTarget="bottombar-play"
+        />
 
         <BottomBar
           playState={playState}
@@ -69,6 +76,8 @@ export default function ControlsOverlay({
           onSkipBackward={onSkipBackward}
           onNext={onNext}
           onPrev={onPrev}
+          focusUpTarget="topbar-back"
+          hasTVPreferredFocus={isFirstFocus}
         />
       </TVFocusGuideView>
     </Animated.View>
