@@ -2,7 +2,6 @@ import styled from '@emotion/native';
 import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-/** Formats a time in seconds to "M:SS" or "-M:SS". */
 function formatTime(totalSeconds: number, withSign: boolean = false): string {
   const abs = Math.abs(Math.floor(totalSeconds));
   const m = Math.floor(abs / 60);
@@ -50,23 +49,21 @@ const TimeLabel = styled.Text({
 interface SeekBarProps {
   currentTime: number;
   duration: number;
-  /** 0-1 fraction of the video buffered */
   buffered: number;
-  /** Called when the user taps a position on the bar */
   onSeek: (seconds: number) => void;
+  /** testID to navigate up from SeekBar to PlayButton */
+  focusUpTarget?: string;
+  /** testID to navigate down from SeekBar to TopBar back button */
+  focusDownTarget?: string;
 }
 
-/**
- * Horizontal seek / progress bar with elapsed and remaining time labels.
- *
- * Tapping anywhere on the bar jumps the video to that position. The elapsed
- * label uses tabular-nums so digits do not shift as time changes.
- */
 export default function SeekBar({
   currentTime,
   duration,
   buffered,
   onSeek,
+  focusUpTarget,
+  focusDownTarget,
 }: SeekBarProps) {
   const [trackWidth, setTrackWidth] = useState(600);
   const progress = duration > 0 ? currentTime / duration : 0;
@@ -87,8 +84,11 @@ export default function SeekBar({
   return (
     <View style={{ width: '100%', maxWidth: 600, marginTop: 12 }}>
       <Pressable
+        testID="seekbar-track"
         onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
         onPress={handlePress}
+        nextFocusUp={focusUpTarget as unknown as number | undefined}
+        nextFocusDown={focusDownTarget as unknown as number | undefined}
         accessibilityRole="adjustable"
         accessibilityLabel="Video seek bar"
         accessibilityValue={{
