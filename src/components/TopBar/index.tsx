@@ -6,20 +6,27 @@ import { Container, GradientBackground, Title } from './styles';
 interface TopBarProps {
   title: string;
   onBackPress: () => void;
+  /** Passed as nextFocusDown so the user can arrow-down to BottomBar */
+  focusDownTarget?: string;
 }
 
 /**
  * Top navigation bar overlaid on the video.
  *
- * The back button is the first focusable element in the overlay.
- * The TVFocusGuideView's autoFocus prop ensures it receives focus
- * when controls appear.  The title is rendered as plain text (not focusable).
+ * The back button uses nextFocusDown to enable arrow-key navigation
+ * to the BottomBar's PlayButton.
  */
-export default function TopBar({ title, onBackPress }: TopBarProps) {
+export default function TopBar({
+  title,
+  onBackPress,
+  focusDownTarget,
+}: TopBarProps) {
   return (
     <Container>
       <GradientBackground />
       <Pressable
+        testID="topbar-back"
+        nextFocusDown={focusDownTarget as unknown as number | undefined}
         onPress={onBackPress}
         accessibilityRole="button"
         accessibilityLabel="Go back"
