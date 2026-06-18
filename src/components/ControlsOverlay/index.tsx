@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useState } from 'react';
 import { StyleSheet, TVFocusGuideView } from 'react-native';
 import Animated, {
   useAnimatedStyle,
@@ -53,6 +54,9 @@ export default function ControlsOverlay({
 
   const { isFirstFocus } = useFocusManagement(show);
 
+  const [topBarBackRef, setTopBarBackRef] = useState<any>(null);
+  const [playButtonRef, setPlayButtonRef] = useState<any>(null);
+
   return (
     <Animated.View
       style={[StyleSheet.absoluteFill, rContainerStyle]}
@@ -62,7 +66,8 @@ export default function ControlsOverlay({
         <TopBar
           title={videoTitle}
           onBackPress={onBackPress}
-          focusDownTarget="bottombar-play"
+          playButtonRef={playButtonRef}
+          onBackRef={setTopBarBackRef}
         />
 
         <BottomBar
@@ -76,8 +81,9 @@ export default function ControlsOverlay({
           onSkipBackward={onSkipBackward}
           onNext={onNext}
           onPrev={onPrev}
-          focusUpTarget="topbar-back"
+          topBarBackRef={topBarBackRef}
           hasTVPreferredFocus={isFirstFocus}
+          onPlayButtonRef={setPlayButtonRef}
         />
       </TVFocusGuideView>
     </Animated.View>

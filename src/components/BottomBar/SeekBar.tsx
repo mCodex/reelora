@@ -51,10 +51,10 @@ interface SeekBarProps {
   duration: number;
   buffered: number;
   onSeek: (seconds: number) => void;
-  /** testID to navigate up from SeekBar to PlayButton */
-  focusUpTarget?: string;
-  /** testID to navigate down from SeekBar to TopBar back button */
-  focusDownTarget?: string;
+  /** Ref to PlayButton — used for nextFocusUp */
+  seekBarRef?: any;
+  /** Ref to TopBar back button — used for nextFocusDown */
+  topBarBackRef?: any;
 }
 
 export default function SeekBar({
@@ -62,8 +62,8 @@ export default function SeekBar({
   duration,
   buffered,
   onSeek,
-  focusUpTarget,
-  focusDownTarget,
+  seekBarRef,
+  topBarBackRef,
 }: SeekBarProps) {
   const [trackWidth, setTrackWidth] = useState(600);
   const progress = duration > 0 ? currentTime / duration : 0;
@@ -87,8 +87,8 @@ export default function SeekBar({
         testID="seekbar-track"
         onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
         onPress={handlePress}
-        nextFocusUp={focusUpTarget as unknown as number | undefined}
-        nextFocusDown={focusDownTarget as unknown as number | undefined}
+        nextFocusUp={seekBarRef}
+        nextFocusDown={topBarBackRef}
         accessibilityRole="adjustable"
         accessibilityLabel="Video seek bar"
         accessibilityValue={{

@@ -1,32 +1,42 @@
 import { faArrowLeft } from '@fortawesome/free-solid-svg-icons/faArrowLeft';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
+import { useCallback } from 'react';
 import { Pressable, View } from 'react-native';
 import { Container, GradientBackground, Title } from './styles';
 
 interface TopBarProps {
   title: string;
   onBackPress: () => void;
-  /** Passed as nextFocusDown so the user can arrow-down to BottomBar */
-  focusDownTarget?: string;
+  /** Ref to BottomBar PlayButton — used for nextFocusDown on back button */
+  playButtonRef?: any;
+  /** Callback to provide the back button ref to the parent */
+  onBackRef?: (ref: any) => void;
 }
 
 /**
  * Top navigation bar overlaid on the video.
  *
- * The back button uses nextFocusDown to enable arrow-key navigation
- * to the BottomBar's PlayButton.
+ * The back button stores its ref via onBackRef and uses playButtonRef
+ * for nextFocusDown to enable arrow-key navigation to the PlayButton.
  */
 export default function TopBar({
   title,
   onBackPress,
-  focusDownTarget,
+  playButtonRef,
+  onBackRef,
 }: TopBarProps) {
+  const captureRef = useCallback(
+    (ref: any) => onBackRef?.(ref),
+    [onBackRef],
+  );
+
   return (
     <Container>
       <GradientBackground />
       <Pressable
+        ref={captureRef}
         testID="topbar-back"
-        nextFocusDown={focusDownTarget as unknown as number | undefined}
+        nextFocusDown={playButtonRef}
         onPress={onBackPress}
         accessibilityRole="button"
         accessibilityLabel="Go back"
