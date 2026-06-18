@@ -1,97 +1,81 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Reelora
 
-# Getting Started
+> 🚧 **Work in progress.** This is an experimental tvOS app built to explore custom video controls with `react-native-tvos`. Core playback works. Expect rough edges and ongoing changes. Contributions and feedback welcome.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Demo
 
-## Step 1: Start Metro
+![Reelora demo](docs/demo.gif)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **react-native-tvos** — TV platform build
+- **react-native-video** — video playback engine
+- **react-native-reanimated** — overlay animations
+- **@react-navigation/native** — screen navigation
+- **@emotion/native** — styled components
+
+## Getting Started
 
 ```sh
-# Using npm
-npm start
+yarn install
+```
 
-# OR using Yarn
+### Start Metro
+
+```sh
 yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
+### Run on tvOS
 
 ```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Run on Android TV
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```sh
+yarn android
+```
 
-## Step 3: Modify your app
+## Project Layout
 
-Now that you have successfully run the app, let's make changes!
+```
+src/
+├── @types/             — TypeScript module declarations
+├── components/
+│   ├── BottomBar/      — Playback controls + seek bar
+│   ├── ControlsOverlay/— Faded overlay container for bars
+│   └── TopBar/         — Back button + video title
+├── db/                 — Mock video data
+├── hooks/
+│   └── useVideoPlayer  — Video state, playback, auto-hide timer
+├── pages/
+│   ├── FullScreenVideo/— Video player with custom controls
+│   └── Home/           — Video list / launcher
+├── routes/             — Navigation config
+└── themes/             — Nav bar theming
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 📺 Custom Video Controls
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+tvOS native video controls have focus engine bugs. `FullScreenVideo` replaces them with a custom overlay:
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+- **Top bar** — back button (TV focus target), video title
+- **Bottom bar** — previous, -10s skip, play/pause, +10s skip, next
+- **Seek bar** — tap to seek, shows elapsed + remaining time
+- Controls fade after 4s idle. Tap the video to bring them back.
 
-## Congratulations! :tada:
+## Scripts
 
-You've successfully run and modified your React Native App. :partying_face:
+| Command | What it does |
+|---------|-------------|
+| `yarn start` | Metro dev server |
+| `yarn ios` | Build + run on tvOS simulator |
+| `yarn android` | Build + run on Android TV |
+| `yarn lint` | Biome static analysis |
+| `yarn test` | Jest test runner |
 
-### Now what?
+## Mock Streams
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+The app ships with public HLS test streams from Mux. See `src/db/video.ts` to swap in your own URLs.
