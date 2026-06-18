@@ -2,6 +2,10 @@
 
 > 🚧 **Work in progress.** This is an experimental tvOS app built to explore custom video controls with `react-native-tvos`. Core playback works. Expect rough edges and ongoing changes. Contributions and feedback welcome.
 
+## Demo
+
+![Reelora demo](docs/demo.gif)
+
 ## Stack
 
 - **react-native-tvos** — TV platform build
