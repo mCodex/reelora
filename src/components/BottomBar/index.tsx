@@ -6,16 +6,10 @@ import { faPause } from '@fortawesome/free-solid-svg-icons/faPause';
 import { faPlay } from '@fortawesome/free-solid-svg-icons/faPlay';
 import { faRotate } from '@fortawesome/free-solid-svg-icons/faRotate';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
-import type { ReactNode } from 'react';
 import { useCallback, useState } from 'react';
+import { Pressable, View } from 'react-native';
 import SeekBar from './SeekBar';
-import {
-  ButtonRow,
-  Container,
-  ControlButton,
-  GradientBackground,
-  PlayButton,
-} from './styles';
+import { styles } from './styles';
 
 interface BottomBarProps {
   playState: 'playing' | 'paused' | 'buffering' | 'ended';
@@ -28,11 +22,8 @@ interface BottomBarProps {
   onSkipBackward: () => void;
   onNext: () => void;
   onPrev: () => void;
-  /** Ref to the TopBar back button — used for nextFocusUp on all BottomBar buttons */
   topBarBackRef?: any;
-  /** Should the PlayButton claim initial focus? */
   hasTVPreferredFocus?: boolean;
-  /** Callback to provide the PlayButton ref to the parent */
   onPlayButtonRef?: (ref: any) => void;
 }
 
@@ -53,7 +44,6 @@ export default function BottomBar({
 }: BottomBarProps) {
   const isEnded = playState === 'ended';
   const showPlayButton = !isEnded;
-  const [focusedId, setFocusedId] = useState<string | null>(null);
 
   const [prevRef, setPrevRef] = useState<any>(null);
   const [skipBackRef, setSkipBackRef] = useState<any>(null);
@@ -74,50 +64,53 @@ export default function BottomBar({
   const captureNext = useCallback((r: any) => setNextRef(r), []);
 
   return (
-    <Container>
-      <GradientBackground />
-      <ButtonRow>
-        <ControlButton
+    <View style={styles.container}>
+      <View style={styles.gradientBackground} />
+      <View style={styles.buttonRow}>
+        <Pressable
           ref={capturePrev}
           testID="bottombar-prev"
           onPress={onPrev}
-          focused={focusedId === 'bottombar-prev'}
-          onFocus={() => setFocusedId('bottombar-prev')}
-          onBlur={() => setFocusedId(null)}
           nextFocusRight={skipBackRef}
           nextFocusUp={topBarBackRef}
           accessibilityLabel="Previous video"
+          style={({ focused }) => [
+            styles.controlButton,
+            focused ? styles.controlButtonFocused : styles.controlButtonUnfocused,
+          ]}
         >
           <FontAwesomeIcon icon={faBackwardStep} size={20} color="#fff" />
-        </ControlButton>
+        </Pressable>
 
-        <ControlButton
+        <Pressable
           ref={captureSkipBack}
           testID="bottombar-skipback"
           onPress={onSkipBackward}
-          focused={focusedId === 'bottombar-skipback'}
-          onFocus={() => setFocusedId('bottombar-skipback')}
-          onBlur={() => setFocusedId(null)}
           nextFocusLeft={prevRef}
           nextFocusRight={playRef}
           nextFocusUp={topBarBackRef}
           accessibilityLabel="Skip back 10 seconds"
+          style={({ focused }) => [
+            styles.controlButton,
+            focused ? styles.controlButtonFocused : styles.controlButtonUnfocused,
+          ]}
         >
           <FontAwesomeIcon icon={faBackward} size={20} color="#fff" />
-        </ControlButton>
+        </Pressable>
 
-        <PlayButton
+        <Pressable
           ref={capturePlay}
           testID="bottombar-play"
           hasTVPreferredFocus={hasTVPreferredFocus}
           onPress={onTogglePlay}
-          focused={focusedId === 'bottombar-play'}
-          onFocus={() => setFocusedId('bottombar-play')}
-          onBlur={() => setFocusedId(null)}
           nextFocusLeft={skipBackRef}
           nextFocusRight={skipFwdRef}
           nextFocusUp={topBarBackRef}
           accessibilityLabel={playState === 'playing' ? 'Pause' : 'Play'}
+          style={({ focused }) => [
+            styles.playButton,
+            focused && styles.playButtonFocused,
+          ]}
         >
           <FontAwesomeIcon
             icon={
@@ -130,37 +123,39 @@ export default function BottomBar({
             size={24}
             color="#000"
           />
-        </PlayButton>
+        </Pressable>
 
-        <ControlButton
+        <Pressable
           ref={captureSkipFwd}
           testID="bottombar-skipfwd"
           onPress={onSkipForward}
-          focused={focusedId === 'bottombar-skipfwd'}
-          onFocus={() => setFocusedId('bottombar-skipfwd')}
-          onBlur={() => setFocusedId(null)}
           nextFocusLeft={playRef}
           nextFocusRight={nextRef}
           nextFocusUp={topBarBackRef}
           accessibilityLabel="Skip forward 10 seconds"
+          style={({ focused }) => [
+            styles.controlButton,
+            focused ? styles.controlButtonFocused : styles.controlButtonUnfocused,
+          ]}
         >
           <FontAwesomeIcon icon={faForward} size={20} color="#fff" />
-        </ControlButton>
+        </Pressable>
 
-        <ControlButton
+        <Pressable
           ref={captureNext}
           testID="bottombar-next"
           onPress={onNext}
-          focused={focusedId === 'bottombar-next'}
-          onFocus={() => setFocusedId('bottombar-next')}
-          onBlur={() => setFocusedId(null)}
           nextFocusLeft={skipFwdRef}
           nextFocusUp={topBarBackRef}
           accessibilityLabel="Next video"
+          style={({ focused }) => [
+            styles.controlButton,
+            focused ? styles.controlButtonFocused : styles.controlButtonUnfocused,
+          ]}
         >
           <FontAwesomeIcon icon={faForwardStep} size={20} color="#fff" />
-        </ControlButton>
-      </ButtonRow>
+        </Pressable>
+      </View>
 
       <SeekBar
         currentTime={currentTime}
@@ -170,6 +165,6 @@ export default function BottomBar({
         seekBarRef={playRef}
         topBarBackRef={topBarBackRef}
       />
-    </Container>
+    </View>
   );
 }

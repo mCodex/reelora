@@ -81,7 +81,7 @@ export default function SeekBar({
     [trackWidth, duration, onSeek],
   );
 
-  return (
+   return (
     <View style={{ width: '100%', maxWidth: 600, marginTop: 12 }}>
       <Pressable
         testID="seekbar-track"
@@ -96,6 +96,9 @@ export default function SeekBar({
           max: duration,
           now: currentTime,
         }}
+        style={({ focused }) => [
+          focused && { opacity: 0.8 },
+        ]}
       >
         <Track>
           <BufferedFill style={{ width: `${bufferedProgress * 100}%` }} />

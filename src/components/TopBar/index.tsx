@@ -40,6 +40,9 @@ export default function TopBar({
         onPress={onBackPress}
         accessibilityRole="button"
         accessibilityLabel="Go back"
+        style={({ focused }) => [
+          focused && { transform: [{ scale: 1.15 }] },
+        ]}
       >
         <FontAwesomeIcon icon={faArrowLeft} size={24} color="#fff" />
       </Pressable>

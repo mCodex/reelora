@@ -62,7 +62,7 @@ export default function ControlsOverlay({
       style={[StyleSheet.absoluteFill, rContainerStyle]}
       pointerEvents={show ? 'auto' : 'none'}
     >
-      <TVFocusGuideView style={StyleSheet.absoluteFill}>
+      <TVFocusGuideView style={StyleSheet.absoluteFill} autoFocus>
         <TopBar
           title={videoTitle}
           onBackPress={onBackPress}
